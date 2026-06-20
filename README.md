@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Demo
 
-## Getting Started
+A modern, responsive portfolio website demo aligned with typical client requirements:
 
-First, run the development server:
+- **About Me**, **Skills**, **Projects**, **Experience**, and **Contact** sections
+- Project detail pages with descriptions, technologies, screenshots, and live/GitHub links
+- **Sanity CMS** admin panel at `/studio` for content updates without code changes
+- Next.js, TypeScript, Tailwind CSS, Framer Motion, Vercel-ready deployment
+
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site runs with local demo content out of the box. Connect Sanity to manage content from the admin panel.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Connect Sanity CMS
 
-## Learn More
+1. Create a free project at [sanity.io](https://www.sanity.io/)
+2. Copy `.env.example` to `.env.local` and add your project ID:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.example .env.local
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01
+SANITY_REVALIDATE_SECRET=your_random_secret
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Start the dev server and open **http://localhost:3000/studio**
+4. Create content for:
+   - **Site Settings** (singleton)
+   - **Projects**
+   - **Experience**
+   - **Skills**
 
-## Deploy on Vercel
+Content published in Sanity replaces the local fallback data automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## On-demand revalidation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After connecting Sanity, add a webhook in Sanity → API → Webhooks:
+
+- **URL:** `https://your-domain.com/api/revalidate?secret=YOUR_SECRET`
+- **Trigger:** Create, update, delete
+
+This refreshes the site when content changes without a full rebuild.
+
+## Pages
+
+| Route | Description |
+|-------|-------------|
+| `/` | Home with all key sections |
+| `/about` | About Me |
+| `/skills` | Skills by category |
+| `/projects` | Project grid |
+| `/projects/[slug]` | Project detail page |
+| `/experience` | Work history timeline |
+| `/contact` | Contact form |
+| `/studio` | Sanity CMS admin panel |
+
+## Deploy to Vercel
+
+```bash
+npx vercel
+```
+
+Add the Sanity environment variables in the Vercel dashboard.
+
+## Tech stack
+
+- Next.js (App Router)
+- React + TypeScript
+- Tailwind CSS
+- Framer Motion
+- Sanity CMS
+- Vercel
